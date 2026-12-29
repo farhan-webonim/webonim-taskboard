@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>وبونیم | مدیریت کارهای فرحان</title>
+  <meta name="description" content="یک اپ ساده و زیبای فارسی برای مدیریت کارهای روزانه" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="orb orb-one"></div>
+  <div class="orb orb-two"></div>
+
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">پروژه‌ی مشترک فرحان و دستیار</p>
+        <h1>کارهای امروزت رو<br /><span>مرتب و شفاف</span> نگه دار.</h1>
+        <p class="subtitle">وبونیم یک تابلوی مدیریت کار فارسیه؛ سریع، ساده و بدون نیاز به ثبت‌نام. کارهات روی همین مرورگر ذخیره می‌شن.</p>
+      </div>
+      <button id="themeToggle" class="icon-button" type="button" aria-label="تغییر تم">☾</button>
+    </header>
+
+    <section class="stats" aria-label="آمار کارها">
+      <article><strong id="totalCount">۰</strong><span>کل کارها</span></article>
+      <article><strong id="openCount">۰</strong><span>انجام‌نشده</span></article>
+      <article><strong id="doneCount">۰</strong><span>انجام‌شده</span></article>
+      <article class="progress-card">
+        <div><strong id="progressText">۰٪</strong><span>پیشرفت امروز</span></div>
+        <div class="progress"><i id="progressBar"></i></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <form id="taskForm" class="task-form">
+        <label class="field field-wide">
+          <span>کار جدید</span>
+          <input id="taskTitle" type="text" placeholder="مثلاً: ساخت حساب GitHub" autocomplete="off" required maxlength="120" />
+        </label>
+        <label class="field">
+          <span>دسته‌بندی</span>
+          <select id="taskCategory">
+            <option>شخصی</option>
+            <option>کاری</option>
+            <option>یادگیری</option>
+            <option>پروژه</option>
+            <option>خرید</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>اولویت</span>
+          <select id="taskPriority">
+            <option value="normal">معمولی</option>
+            <option value="high">مهم</option>
+            <option value="low">کم</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>تاریخ</span>
+          <input id="taskDate" type="date" />
+        </label>
+        <button class="primary" type="submit">افزودن کار +</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="tablist" aria-label="فیلتر کارها">
+          <button class="filter active" data-filter="all" type="button">همه</button>
+          <button class="filter" data-filter="open" type="button">انجام‌نشده</button>
+          <button class="filter" data-filter="done" type="button">انجام‌شده</button>
+          <button class="filter" data-filter="high" type="button">مهم‌ها</button>
+        </div>
+        <input id="searchInput" class="search" type="search" placeholder="جستجو در کارها…" />
+      </div>
+
+      <ul id="taskList" class="task-list"></ul>
+      <div id="emptyState" class="empty" hidden>
+        <strong>اینجا خالیه ✨</strong>
+        <p>یه کار جدید اضافه کن تا شروع کنیم.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span>ساخته‌شده با HTML، CSS و JavaScript</span>
+      <span dir="ltr">farhan-webonim</span>
+    </footer>
+  </main>
+
+  <template id="taskTemplate">
+    <li class="task">
+      <label class="check-wrap">
+        <input class="task-check" type="checkbox" />
+        <span class="checkmark"></span>
+      </label>
+      <div class="task-main">
+        <strong class="task-title"></strong>
+        <div class="meta">
+          <span class="badge category"></span>
+          <span class="badge priority"></span>
+          <span class="date"></span>
+        </div>
+      </div>
+      <button class="delete" type="button" aria-label="حذف کار">×</button>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
